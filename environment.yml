@@ -1,0 +1,11 @@
+name: gitprocess
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.12
+  - pydantic
+  - openai
+  - requests
+  - pytest
+prefix: /Users/jandry/Developer/miniconda/envs/gitprocess
