@@ -1,0 +1,23 @@
+name: CI Pipeline
+
+# This workflow will build and test the project on every push and pull request.
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Checkiut the source code from Github repository
+      - name: Checkout repository
+        uses: actions/checkout@v3
+      
+      # Setup Python environment
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v4
+        with:
+          python-version: 3.12
