@@ -14,9 +14,14 @@ class GithubAPIError(GithubScraperError):
     """Raised when there is an error with the GitHub API."""
     pass
 
-class RateLimitExceededError(GithubScraperError):
+class RateLimitExceededError(GithubScraperError): 
     """Raised when the GitHub API rate limit is exceeded."""
     pass
+
+class GitHubRepository(BaseModel):
+    name: str
+    description: str | None
+    url: str
 
 class DeveloperProfile(BaseModel):
     username: str
@@ -26,10 +31,7 @@ class DeveloperProfile(BaseModel):
     following: int
     top_repositories: List['GitHubRepository']
 
-class GitHubRepository(BaseModel):
-    name: str
-    description: str | None
-    url: str
+
 
 
 
@@ -82,7 +84,7 @@ def fetch_developer_profile(github_username: str,
 
 
     except requests.RequestException as e:
-        raise GithubAPIError(f"An error occurred while fetching developer profile for {github_username}: {str(e)}")
+        raise GithubScraperError(f"An error occurred while fetching developer profile for {github_username}: {str(e)}")
     return None
     
 
